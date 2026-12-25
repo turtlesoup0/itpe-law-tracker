@@ -1,5 +1,9 @@
 # 법령 개정 자동 업데이트 프롬프트
 
+> **2026-12-26 변경:** 조문·신구대조·3단비교·개정이력은 직접 작성하지 말고 원문 수집 도구로 만든다.
+> `/usr/bin/python3 scripts/sync-law-data.py sync <lawId>` → 바뀐 조문의 해설만 작성 → `/usr/bin/python3 scripts/sync-law-data.py verify` 통과 후 커밋.
+> 개정이력은 `mock-data.ts` 인라인 배열이 아니라 `src/lib/data/amendments.json` 에 있다. 아래 내용과 다르면 이 안내가 우선한다.
+
 이 프롬프트는 amendment-detector.py가 새 개정을 감지했을 때,
 check-amendments.sh가 Claude Code CLI에 전달하는 작업 지시서입니다.
 

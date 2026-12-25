@@ -5,6 +5,10 @@ description: "IT Law Tracker 법령 데이터 추가 필수 체크리스트 + �
 
 # Data Completeness Validator — IT Law Tracker
 
+> **2026-12-26 변경:** 조문·신구대조·3단비교·개정이력은 직접 작성하지 말고 원문 수집 도구로 만든다.
+> `/usr/bin/python3 scripts/sync-law-data.py sync <lawId>` → 바뀐 조문의 해설만 작성 → `/usr/bin/python3 scripts/sync-law-data.py verify` 통과 후 커밋.
+> 개정이력은 `mock-data.ts` 인라인 배열이 아니라 `src/lib/data/amendments.json` 에 있다. 아래 내용과 다르면 이 안내가 우선한다.
+
 ## [HARD] 법령 추가 필수 체크리스트
 
 **새 법령을 추가하거나 기존 법령 데이터를 보충할 때, 아래 6가지 항목이 모두 완료되어야 "법령 추가 완료"로 간주한다. 하나라도 누락된 상태에서 커밋/배포하지 않는다.**

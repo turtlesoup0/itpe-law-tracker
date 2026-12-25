@@ -424,9 +424,9 @@ const relatedLawsMap: Record<string, { lawId: string; relation: string }[]> = {
     { lawId: "intelligent-info", relation: "데이터센터 전환 대상 (제19조①3호)" },
   ],
   copyright: [
-    { lawId: "sw-promotion", relation: "컴퓨터프로그램저작물 보호 (제2조제16호, 제101조의2~제101조의7)" },
-    { lawId: "data-industry", relation: "데이터베이스제작자 보호 (제91조~제98조)" },
-    { lawId: "info-comm", relation: "정보통신망 정의 및 온라인서비스제공자 (제2조제30호, 제102조)" },
+    { lawId: "sw-promotion", relation: "컴퓨터프로그램 보호" },
+    { lawId: "data-industry", relation: "데이터베이스 보호" },
+    { lawId: "info-comm", relation: "온라인서비스 책임" },
   ],
 };
 

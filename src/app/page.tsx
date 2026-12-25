@@ -21,6 +21,7 @@ const categoryDescriptions: Record<string, string> = {
   "전자정부": "행정업무의 전자적 처리 및 공공 시스템 운영",
   "데이터": "공공데이터 개방, 데이터 거래·활용 촉진",
   "계약": "국가 조달·계약의 기본 원칙과 입찰 절차",
+  "지식재산": "저작권과 컴퓨터프로그램 보호",
 };
 
 function Tile({
@@ -126,7 +127,7 @@ export default function DashboardPage() {
               {upcomingAmendments.map(({ law, amendment, dDay }) => (
                 <li key={amendment.id}>
                   <Link
-                    href={`/compare/${law.id}`}
+                    href={`/compare?lawId=${law.id}&amdId=${amendment.id}`}
                     className="flex items-start gap-3 px-4 py-3 transition-colors hover:bg-muted"
                   >
                     <span className="w-11 shrink-0 pt-0.5 text-[13px] font-semibold tabular-nums text-warning">

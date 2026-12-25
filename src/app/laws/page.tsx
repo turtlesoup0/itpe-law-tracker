@@ -6,19 +6,24 @@ import { IT_LAWS, type LawCategory } from "@/lib/laws-data";
 import { LawCard } from "@/components/law-card";
 import { CATEGORY_ORDER, categorySectionClass } from "@/lib/colors";
 
-const filterTabs: { label: string; value: LawCategory | "전체" }[] = [
+type Filter = LawCategory | "전체" | "출제기준";
+
+const filterTabs: { label: string; value: Filter }[] = [
   { label: "전체", value: "전체" },
+  { label: "2027 출제기준", value: "출제기준" },
   ...CATEGORY_ORDER.map((c) => ({ label: c, value: c })),
 ];
 
 export default function LawsPage() {
   const [search, setSearch] = useState("");
-  const [activeCategory, setActiveCategory] = useState<LawCategory | "전체">("전체");
+  const [activeCategory, setActiveCategory] = useState<Filter>("전체");
 
   const filtered = IT_LAWS.filter((law) => {
     const matchSearch =
       search === "" || law.name.includes(search) || law.shortName.includes(search);
-    const matchCategory = activeCategory === "전체" || law.category === activeCategory;
+    const matchCategory =
+      activeCategory === "전체" ||
+      (activeCategory === "출제기준" ? law.examScope2027 : law.category === activeCategory);
     return matchSearch && matchCategory;
   });
 
@@ -67,6 +72,13 @@ export default function LawsPage() {
           ))}
         </div>
       </div>
+
+      {activeCategory === "출제기준" && (
+        <p className="text-[13px] text-muted-foreground">
+          정보관리기술사 출제기준(2027.1.1.~2030.12.31.) &ldquo;법규 및 정책&rdquo;에 적힌 법령입니다.
+          출제기준의 &ldquo;지적재산권&rdquo;은 저작권법으로 담았습니다.
+        </p>
+      )}
 
       {showGroupHeaders ? (
         <div className="space-y-8">

@@ -183,9 +183,11 @@ export function ArticleViewer({
               </CardHeader>
               <CardContent>
                 <div className="prose prose-slate dark:prose-invert max-w-none">
-                  <p className="whitespace-pre-wrap text-foreground leading-relaxed">
-                    {highlightTerms(article.content)}
-                  </p>
+                  {article.content && (
+                    <p className="whitespace-pre-wrap text-foreground leading-relaxed">
+                      {highlightTerms(article.content)}
+                    </p>
+                  )}
                   {article.hang && article.hang.length > 0 && (
                     <div className="mt-3 space-y-2">
                       {article.hang.map((h) => (
@@ -306,7 +308,7 @@ function MokItem({ mok }: { mok: { number: string; content: string } }) {
   return (
     <li className="border-l border-dashed border-border-strong pl-3 text-sm text-muted-foreground">
       <span className="font-medium text-foreground/80">{mok.number}.</span>{" "}
-      {highlightTerms(mok.content)}
+      <span className="whitespace-pre-line">{highlightTerms(mok.content)}</span>
     </li>
   );
 }

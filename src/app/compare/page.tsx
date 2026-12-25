@@ -1,54 +1,30 @@
-"use client";
-
-import { Suspense, useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button-variants";
 import { DiffViewer } from "@/components/diff-viewer";
 import { IT_LAWS, getLawById } from "@/lib/laws-data";
 import { getMockCompareData, getMockCompareEntries, getMockAmendments } from "@/lib/mcp/mock-data";
 
-function CompareContent() {
-  const searchParams = useSearchParams();
-  const [selectedLawId, setSelectedLawId] = useState<string>("");
-  const [selectedAmdId, setSelectedAmdId] = useState<string>("");
-  const [apiData, setApiData] = useState<{ amendmentReason?: string } | null>(null);
-  const [loading, setLoading] = useState(false);
+/**
+ * 서버 컴포넌트로 둔다. 클라이언트에서 mock-data 를 import 하면 전 법령의
+ * 조문·신구대조·3단비교(수 MB)가 통째로 브라우저 번들에 들어간다.
+ */
+export default async function ComparePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ lawId?: string | string[]; amdId?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const lawId = typeof params.lawId === "string" ? params.lawId : "";
+  const amdId = typeof params.amdId === "string" ? params.amdId : "";
 
-  // URL 쿼리 파라미터에서 lawId, amdId 읽기
-  useEffect(() => {
-    const lawIdParam = searchParams.get("lawId");
-    const amdIdParam = searchParams.get("amdId");
-    if (lawIdParam && !selectedLawId) {
-      setSelectedLawId(lawIdParam);
-    }
-    if (amdIdParam && !selectedAmdId) {
-      setSelectedAmdId(amdIdParam);
-    }
-  }, [searchParams, selectedLawId, selectedAmdId]);
-
-  // 법제처 API에서 개정이유 fetch
-  useEffect(() => {
-    if (!selectedLawId) return;
-    setLoading(true);
-    fetch(`/api/compare?lawId=${selectedLawId}`)
-      .then(res => res.json())
-      .then(data => {
-        if (!data.error) setApiData(data);
-      })
-      .catch(() => {})
-      .finally(() => setLoading(false));
-  }, [selectedLawId]);
-
-  const law = selectedLawId ? getLawById(selectedLawId) : null;
-  const amendments = selectedLawId ? getMockAmendments(selectedLawId) : [];
-  const compareEntries = selectedLawId ? getMockCompareEntries(selectedLawId) : [];
-  const changeData = selectedLawId
-    ? getMockCompareData(selectedLawId, selectedAmdId || undefined)
-    : null;
-
-  // 선택된 amendment의 메타 정보
-  const selectedAmendment = amendments.find(a => a.id === selectedAmdId);
+  const law = getLawById(lawId);
+  const amendments = law ? getMockAmendments(law.id) : [];
+  const compareEntries = law ? getMockCompareEntries(law.id) : [];
+  const activeAmdId = amdId || compareEntries[0]?.amdId;
+  const changeData = law && activeAmdId ? getMockCompareData(law.id, activeAmdId) : null;
+  const selectedAmendment = amendments.find((a) => a.id === activeAmdId);
+  const changeMeta = Object.values(changeData?.changeMeta ?? {});
 
   return (
     <div className="space-y-6">
@@ -65,17 +41,17 @@ function CompareContent() {
         <CardContent>
           <div className="flex flex-wrap gap-2">
             {IT_LAWS.map((l) => (
-              <Button
+              <Link
                 key={l.id}
-                size="sm"
-                variant={selectedLawId === l.id ? "default" : "outline"}
-                onClick={() => {
-                  setSelectedLawId(l.id);
-                  setSelectedAmdId("");
-                }}
+                href={`/compare?lawId=${l.id}`}
+                prefetch={false}
+                className={buttonVariants({
+                  size: "sm",
+                  variant: law?.id === l.id ? "default" : "outline",
+                })}
               >
                 {l.shortName}
-              </Button>
+              </Link>
             ))}
           </div>
         </CardContent>
@@ -89,23 +65,23 @@ function CompareContent() {
           </CardHeader>
           <CardContent>
             <div className="flex flex-wrap gap-2">
-              {compareEntries.map(({ amdId, entry }) => {
-                const amd = amendments.find(a => a.id === amdId);
-                const isActive = selectedAmdId === amdId || (!selectedAmdId && compareEntries[0].amdId === amdId);
+              {compareEntries.map(({ amdId: id, entry }) => {
+                const amd = amendments.find((a) => a.id === id);
                 return (
-                  <Button
-                    key={amdId}
-                    size="sm"
-                    variant={isActive ? "default" : "outline"}
-                    onClick={() => setSelectedAmdId(amdId)}
-                    className="text-xs"
+                  <Link
+                    key={id}
+                    href={`/compare?lawId=${law.id}&amdId=${id}`}
+                    prefetch={false}
+                    className={buttonVariants({
+                      size: "sm",
+                      variant: activeAmdId === id ? "default" : "outline",
+                      className: "text-xs",
+                    })}
                   >
                     <span>{entry.amendmentDate}</span>
-                    {amd && (
-                      <span className="ml-1 opacity-70">{amd.type}</span>
-                    )}
-                    <span className="ml-1 text-muted-foreground">({entry.items.length}건)</span>
-                  </Button>
+                    {amd && <span className="ml-1 opacity-70">{amd.type}</span>}
+                    <span className="ml-1 opacity-70">({entry.items.length}건)</span>
+                  </Link>
                 );
               })}
             </div>
@@ -114,12 +90,12 @@ function CompareContent() {
       )}
 
       {/* 변경 메타 정보 */}
-      {law && changeData && changeData.changeMeta && Object.keys(changeData.changeMeta).length > 0 && (
+      {changeMeta.length > 0 && (
         <Card>
           <CardContent className="py-4">
             <div className="flex flex-wrap gap-2 mb-3">
               <span className="text-sm font-medium text-foreground">변경 유형:</span>
-              {[...new Set(Object.values(changeData.changeMeta).flatMap((m) => m.tags))].map((tag) => (
+              {[...new Set(changeMeta.flatMap((m) => m.tags))].map((tag) => (
                 <span key={tag} className="rounded-full bg-primary-soft px-2 py-1 text-xs text-primary">
                   {tag}
                 </span>
@@ -127,7 +103,7 @@ function CompareContent() {
             </div>
             <div className="flex flex-wrap gap-2">
               <span className="text-sm font-medium text-foreground">영향 대상:</span>
-              {[...new Set(Object.values(changeData.changeMeta).flatMap((m) => m.affectedParties))].map((party) => (
+              {[...new Set(changeMeta.flatMap((m) => m.affectedParties))].map((party) => (
                 <span key={party} className="rounded-full bg-cat-contract/12 px-2 py-1 text-xs text-cat-contract">
                   {party}
                 </span>
@@ -138,45 +114,27 @@ function CompareContent() {
       )}
 
       {/* Diff 뷰어 */}
-      {law && changeData && changeData.items.length > 0 && (
-        <>
-          {loading && (
-            <p className="text-sm text-muted-foreground animate-pulse">법제처 데이터 로딩 중...</p>
-          )}
-          <DiffViewer
-            changes={changeData.items}
-            lawName={law.shortName}
-            amendmentDate={changeData.amendmentDate}
-            enforcementDate={changeData.enforcementDate}
-            amendmentReason={changeData.amendmentReason || apiData?.amendmentReason}
-          />
-        </>
+      {law && changeData && (
+        <DiffViewer
+          key={activeAmdId}
+          changes={changeData.items}
+          lawName={law.shortName}
+          amendmentDate={changeData.amendmentDate}
+          enforcementDate={changeData.enforcementDate}
+          amendmentReason={changeData.amendmentReason}
+        />
       )}
 
-      {/* 데이터 없음 */}
-      {selectedLawId && !changeData && (
+      {/* 데이터 없음 (제정 법률이거나 법제처에 신구대조 자료가 없는 개정) */}
+      {law && !changeData && (
         <Card>
           <CardContent className="py-12 text-center text-sm text-muted-foreground">
-            이 법령의 신구대조 데이터가 아직 준비되지 않았습니다.
-          </CardContent>
-        </Card>
-      )}
-
-      {law && changeData && changeData.items.length === 0 && (
-        <Card>
-          <CardContent className="py-12 text-center text-sm text-muted-foreground">
-            {selectedAmendment?.summary || "이 개정의 신구대조 항목이 없습니다."}
+            {selectedAmendment
+              ? `이 개정은 신구대조 자료가 없습니다. ${selectedAmendment.summary}`
+              : "이 법령의 신구대조 자료가 없습니다."}
           </CardContent>
         </Card>
       )}
     </div>
-  );
-}
-
-export default function ComparePage() {
-  return (
-    <Suspense fallback={<div className="py-12 text-center text-sm text-muted-foreground">Loading...</div>}>
-      <CompareContent />
-    </Suspense>
   );
 }

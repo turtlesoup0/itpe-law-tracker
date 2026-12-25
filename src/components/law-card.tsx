@@ -19,6 +19,7 @@ const relevanceMap: Record<string, string[]> = {
   "data-industry": ["데이터 거래", "데이터 결합", "데이터 자산"],
   "intelligent-info": ["지능정보사회", "데이터센터", "정보격차 해소"],
   "quantum": ["양자컴퓨팅", "양자통신", "양자팹"],
+  "copyright": ["SW 저작권", "오픈소스", "역분석"],
   "aidc": ["AIDC 인허가", "전력·용수 확보", "AIDC 특구"],
 };
 
@@ -43,6 +44,7 @@ export function LawCard({ law }: { law: LawInfo }) {
               <h3 className="text-[15px] leading-snug font-semibold tracking-tight group-hover/law:text-primary">
                 {law.shortName}
               </h3>
+              {law.examScope2027 && <Tag tone="primary">2027 출제기준</Tag>}
               {pendingDate && <Tag tone="warning">{pendingDate} 시행예정</Tag>}
             </div>
             <p className="mt-0.5 truncate text-[11.5px] text-faint">{law.name}</p>

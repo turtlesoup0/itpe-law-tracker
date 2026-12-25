@@ -26,7 +26,7 @@ export function ThreeTierView({ rows }: { rows: ThreeTierRow[] }) {
                 <div className="mb-1 font-medium text-cat-infosec">
                   {row.lawJo}
                 </div>
-                <div className="text-[13px] text-muted-foreground">{row.lawContent}</div>
+                <div className="text-[13px] whitespace-pre-line text-muted-foreground">{row.lawContent}</div>
               </td>
               <td className="border-y text-center text-xs text-faint select-none" aria-hidden="true">
                 →
@@ -37,7 +37,7 @@ export function ThreeTierView({ rows }: { rows: ThreeTierRow[] }) {
                     <div className="mb-1 font-medium text-cat-software">
                       {row.decreeJo}
                     </div>
-                    <div className="text-[13px] text-muted-foreground">
+                    <div className="text-[13px] whitespace-pre-line text-muted-foreground">
                       {row.decreeContent}
                     </div>
                   </>
@@ -56,7 +56,7 @@ export function ThreeTierView({ rows }: { rows: ThreeTierRow[] }) {
                     <div className="mb-1 font-medium text-cat-finance">
                       {row.ruleJo}
                     </div>
-                    <div className="text-[13px] text-muted-foreground">
+                    <div className="text-[13px] whitespace-pre-line text-muted-foreground">
                       {row.ruleContent}
                     </div>
                   </>

@@ -90,8 +90,8 @@ export function DiffViewer({ changes, lawName, amendmentDate, enforcementDate, a
                       <div className="text-xs text-muted-foreground mt-1">{item.amendmentDate}</div>
                     )}
                   </div>
-                  <div className="px-4 py-3 text-sm text-foreground border-r" dangerouslySetInnerHTML={{ __html: diff.oldHtml || '<span class="text-muted-foreground italic">없음</span>' }} />
-                  <div className="px-4 py-3 text-sm text-foreground" dangerouslySetInnerHTML={{ __html: diff.newHtml || '<span class="text-muted-foreground italic">없음</span>' }} />
+                  <div className="px-4 py-3 text-sm whitespace-pre-line text-foreground border-r" dangerouslySetInnerHTML={{ __html: diff.oldHtml || '<span class="text-muted-foreground italic">없음</span>' }} />
+                  <div className="px-4 py-3 text-sm whitespace-pre-line text-foreground" dangerouslySetInnerHTML={{ __html: diff.newHtml || '<span class="text-muted-foreground italic">없음</span>' }} />
                 </div>
                 <div className="px-4 pb-3">
                   <AISummarySection item={item} />
@@ -117,13 +117,13 @@ export function DiffViewer({ changes, lawName, amendmentDate, enforcementDate, a
                 {item.oldText && (
                   <div className="text-sm mb-1">
                     <span className="mr-1 font-mono text-destructive">-</span>
-                    <span className="bg-destructive/12 text-foreground" dangerouslySetInnerHTML={{ __html: diff.oldHtml }} />
+                    <span className="bg-destructive/12 whitespace-pre-line text-foreground" dangerouslySetInnerHTML={{ __html: diff.oldHtml }} />
                   </div>
                 )}
                 {item.newText && (
                   <div className="text-sm">
                     <span className="mr-1 font-mono text-success">+</span>
-                    <span className="bg-success/12 text-foreground" dangerouslySetInnerHTML={{ __html: diff.newHtml }} />
+                    <span className="bg-success/12 whitespace-pre-line text-foreground" dangerouslySetInnerHTML={{ __html: diff.newHtml }} />
                   </div>
                 )}
                 <AISummarySection item={item} />

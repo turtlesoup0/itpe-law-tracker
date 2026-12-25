@@ -42,3 +42,6 @@ _workspace/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# amendment check logs
+scripts/logs/

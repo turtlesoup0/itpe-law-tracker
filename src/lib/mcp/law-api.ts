@@ -1,11 +1,8 @@
 /**
  * 법제처 API 호출 레이어
  *
- * 두 가지 접근 경로:
- * 1. DRF Open API (OC 인증키 + Referer 헤더 필요, LR-011)
- *    searchLawMeta, fetchCompareOldNew, fetchAmendmentReason, fetchCompareData
- * 2. 웹 엔드포인트 (인증 불필요)
- *    fetchLatestLawInfo
+ * DRF Open API (OC 인증키 + Referer 헤더 필요, LR-011)
+ * 새 개정 감지는 amendment-check.ts 에 있다.
  */
 
 import type { CompareApiResponse, CompareOldNewItem } from "@/types/law";
@@ -36,9 +33,9 @@ const LAW_SEARCH_MAP: Record<string, string> = {
  * - Referer만 있으면 Vercel serverless(동적 IP)에서도 정상 동작
  *   (2026-08-18 프로덕션 /api/compare 호출로 검증 완료).
  */
-const OC = "itpe_law_follower";
-const BASE_URL = "http://www.law.go.kr/DRF";
-const DRF_HEADERS = { Referer: "https://www.law.go.kr/" };
+export const DRF_OC = "itpe_law_follower";
+export const DRF_BASE_URL = "http://www.law.go.kr/DRF";
+export const DRF_HEADERS = { Referer: "https://www.law.go.kr/" };
 
 // ---------------------------------------------------------------------------
 // Types (internal)
@@ -61,7 +58,7 @@ export async function searchLawMeta(
   if (!searchTerm) return null;
 
   try {
-    const url = `${BASE_URL}/lawSearch.do?OC=${OC}&target=law&type=JSON&query=${encodeURIComponent(searchTerm)}&display=5`;
+    const url = `${DRF_BASE_URL}/lawSearch.do?OC=${DRF_OC}&target=law&type=JSON&query=${encodeURIComponent(searchTerm)}&display=5`;
     const res = await fetch(url, { headers: DRF_HEADERS, next: { revalidate: 3600 } });
     if (!res.ok) return null;
 
@@ -105,7 +102,7 @@ export async function fetchCompareOldNew(
   lawName: string;
 } | null> {
   try {
-    const url = `${BASE_URL}/lawService.do?OC=${OC}&target=law&MST=${mst}&type=JSON`;
+    const url = `${DRF_BASE_URL}/lawService.do?OC=${DRF_OC}&target=law&MST=${mst}&type=JSON`;
     const res = await fetch(url, { headers: DRF_HEADERS, next: { revalidate: 3600 } });
     if (!res.ok) return null;
 
@@ -161,7 +158,7 @@ export async function fetchAmendmentReason(
   mst: string,
 ): Promise<string | null> {
   try {
-    const url = `${BASE_URL}/lawService.do?OC=${OC}&target=law&MST=${mst}&type=JSON`;
+    const url = `${DRF_BASE_URL}/lawService.do?OC=${DRF_OC}&target=law&MST=${mst}&type=JSON`;
     const res = await fetch(url, { headers: DRF_HEADERS, next: { revalidate: 3600 } });
     if (!res.ok) return null;
 
@@ -214,77 +211,4 @@ export async function fetchCompareData(
     items,
     changeMeta: {},
   };
-}
-
-// ---------------------------------------------------------------------------
-// (e) fetchLatestLawInfo — cron용: MST로 최신 공포일·개정구분 조회
-// ---------------------------------------------------------------------------
-
-export interface LatestLawInfo {
-  lawName: string;
-  amendmentType: string;  // 일부개정, 타법개정, 전부개정 등
-  promulgationDate: string; // YYYYMMDD
-  enforcementDate: string;  // YYYYMMDD
-  promulgationNo: string;
-}
-
-/**
- * 법제처 웹 엔드포인트로 법령의 현행 최신 정보를 조회합니다.
- * OC 키/IP 인증이 불필요한 lsRvsDocInfoR.do를 사용합니다.
- * cron에서 저장된 공포일과 비교하여 새 개정 여부를 판단합니다.
- *
- * @param lawId - 법령ID (예: "000030")
- * @param mst - 법령MST/lsiSeq (예: "277377")
- */
-export async function fetchLatestLawInfo(
-  lawId: string,
-  mst: string,
-): Promise<LatestLawInfo | null> {
-  const url = `https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsId=${lawId}&lsiSeq=${mst}`;
-
-  // 최대 2회 재시도 (법제처 rate limit 대응)
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      if (attempt > 0) {
-        await new Promise((r) => setTimeout(r, 1000 * attempt));
-      }
-
-      const res = await fetch(url, { cache: "no-store" });
-      if (!res.ok) {
-        console.error(`[law-api] fetchLatestLawInfo HTTP ${res.status} for lawId=${lawId} (attempt ${attempt + 1})`);
-        continue;
-      }
-
-      const html = await res.text();
-
-      // hidden input에서 메타데이터 추출
-      const get = (id: string): string => {
-        const m = html.match(new RegExp(`id="${id}"\\s+value="([^"]*)"`));
-        return m?.[1] ?? "";
-      };
-
-      const lawName = get("lsNm");
-      const promulgationDate = get("ancYd");   // 공포일 YYYYMMDD
-      const enforcementDate = get("efYd");     // 시행일 YYYYMMDD
-      const promulgationNo = get("ancNo");     // 공포번호
-
-      if (!promulgationDate) {
-        console.error(`[law-api] fetchLatestLawInfo: no ancYd for lawId=${lawId} (attempt ${attempt + 1})`);
-        continue;
-      }
-
-      return {
-        lawName,
-        amendmentType: "",  // 이 엔드포인트에서는 개정구분 미제공
-        promulgationDate,
-        enforcementDate,
-        promulgationNo,
-      };
-    } catch (err) {
-      console.error(`[law-api] fetchLatestLawInfo error for lawId=${lawId} (attempt ${attempt + 1}):`, err);
-      if (attempt === 2) return null;
-    }
-  }
-
-  return null;
 }

@@ -16,7 +16,7 @@ const DATA_DIR = path.resolve(__dirname, "../src/lib/data");
 const LAWS = [
   "info-comm", "privacy", "sw-promotion", "ai-basic", "cloud",
   "e-gov", "nat-contract", "credit-info", "public-data", "data-industry",
-  "intelligent-info", "quantum", "aidc",
+  "intelligent-info", "quantum", "aidc", "copyright",
 ];
 
 // ① ~ ⑳

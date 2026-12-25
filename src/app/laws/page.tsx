@@ -76,7 +76,7 @@ export default function LawsPage() {
       {activeCategory === "출제기준" && (
         <p className="text-[13px] text-muted-foreground">
           정보관리기술사 출제기준(2027.1.1.~2030.12.31.) &ldquo;법규 및 정책&rdquo;에 적힌 법령입니다.
-          출제기준의 &ldquo;지적재산권&rdquo;은 저작권법으로 담았습니다.
+          출제기준의 &ldquo;지적재산권&rdquo;은 저작권법·특허법·부정경쟁방지법으로 담았습니다.
         </p>
       )}
 

@@ -150,6 +150,28 @@ export const IT_LAWS: Law[] = [
     color: "slate",
     examScope2027: true, // 출제기준의 "지적재산권"
   },
+  {
+    id: "patent",
+    lawId: "001455",
+    mst: "279827",
+    name: "특허법",
+    shortName: "특허법",
+    category: "지식재산",
+    description: "발명의 보호·이용을 위한 특허 요건, 출원·심사 절차, 특허권의 효력과 침해 구제",
+    color: "slate",
+    examScope2027: true, // 출제기준의 "지적재산권"
+  },
+  {
+    id: "unfair-competition",
+    lawId: "000308",
+    mst: "277201",
+    name: "부정경쟁방지 및 영업비밀보호에 관한 법률",
+    shortName: "부정경쟁방지법",
+    category: "지식재산",
+    description: "부정경쟁행위 금지와 영업비밀 침해에 대한 금지청구·손해배상·벌칙",
+    color: "slate",
+    examScope2027: true, // 출제기준의 "지적재산권"
+  },
 ];
 
 export function getLawById(id: string): Law | undefined {

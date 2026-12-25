@@ -352,6 +352,53 @@ const baseLawHierarchy: Record<string, HierarchyNode[]> = {
       ],
     },
   ],
+  patent: [
+    {
+      id: "patent-law",
+      name: "특허법",
+      fullName: "특허법",
+      type: "법률",
+      color: "blue",
+      children: [
+        {
+          id: "patent-decree",
+          name: "특허법 시행령",
+          fullName: "특허법 시행령",
+          type: "시행령",
+          color: "emerald",
+          children: [
+            {
+              id: "patent-rule",
+              name: "특허법 시행규칙",
+              fullName: "특허법 시행규칙",
+              type: "시행규칙",
+              color: "amber",
+              children: [],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+  "unfair-competition": [
+    {
+      id: "unfair-competition-law",
+      name: "부정경쟁방지법",
+      fullName: "부정경쟁방지 및 영업비밀보호에 관한 법률",
+      type: "법률",
+      color: "blue",
+      children: [
+        {
+          id: "unfair-competition-decree",
+          name: "부정경쟁방지법 시행령",
+          fullName: "부정경쟁방지 및 영업비밀보호에 관한 법률 시행령",
+          type: "시행령",
+          color: "emerald",
+          children: [],
+        },
+      ],
+    },
+  ],
 };
 
 // ---------------------------------------------------------------------------
@@ -408,6 +455,7 @@ const relatedLawsMap: Record<string, { lawId: string; relation: string }[]> = {
     { lawId: "public-data", relation: "공공데이터 활용" },
     { lawId: "privacy", relation: "데이터 결합 시 보호" },
     { lawId: "credit-info", relation: "금융데이터 활용" },
+    { lawId: "unfair-competition", relation: "데이터 부정사용" },
   ],
   "intelligent-info": [
     { lawId: "e-gov", relation: "전자정부 특례 (제5조③)" },
@@ -427,6 +475,18 @@ const relatedLawsMap: Record<string, { lawId: string; relation: string }[]> = {
     { lawId: "sw-promotion", relation: "컴퓨터프로그램 보호" },
     { lawId: "data-industry", relation: "데이터베이스 보호" },
     { lawId: "info-comm", relation: "온라인서비스 책임" },
+    { lawId: "patent", relation: "SW 아이디어 보호" },
+  ],
+  patent: [
+    { lawId: "unfair-competition", relation: "영업비밀 보호" },
+    { lawId: "copyright", relation: "SW 표현 보호" },
+    { lawId: "e-gov", relation: "온라인 원격근무" },
+  ],
+  "unfair-competition": [
+    { lawId: "patent", relation: "특허 우선" },
+    { lawId: "copyright", relation: "저작권 우선" },
+    { lawId: "privacy", relation: "개인정보 우선" },
+    { lawId: "data-industry", relation: "데이터 정의" },
   ],
 };
 
@@ -1119,6 +1179,84 @@ const agencyHierarchyData: Record<string, HierarchyNode[]> = {
               children: [],
             },
           ],
+        },
+      ],
+    },
+  ],
+  patent: [
+    {
+      id: "patent-agency-moip",
+      name: "지식재산처장",
+      fullName: "지식재산처장",
+      type: "기관",
+      color: "rose",
+      relation: "출원 심사, 설정등록, 특허공보 발행, 통상실시권 재정 (제57조·제87조·제107조·제221조)",
+      children: [
+        {
+          id: "patent-agency-tribunal",
+          name: "특허심판원",
+          fullName: "특허심판원 (제132조의16)",
+          type: "기관",
+          color: "rose",
+          relation: "취소신청ㆍ심판 (제132조의16)",
+          children: [],
+        },
+        {
+          id: "patent-agency-search",
+          name: "전문기관",
+          fullName: "선행기술 조사 등 전문기관 (제58조)",
+          type: "기관",
+          color: "rose",
+          relation: "선행기술 조사 (제58조)",
+          children: [],
+        },
+        {
+          id: "patent-agency-mediation",
+          name: "분쟁조정위원회",
+          fullName: "산업재산권분쟁조정위원회 (발명진흥법 제41조)",
+          type: "기관",
+          color: "rose",
+          relation: "사건 조정 (제164조의2)",
+          children: [],
+        },
+      ],
+    },
+  ],
+  "unfair-competition": [
+    {
+      id: "unfair-competition-agency-moip",
+      name: "지식재산처장",
+      fullName: "지식재산처장",
+      type: "기관",
+      color: "rose",
+      relation: "기본계획, 실태조사, 부정경쟁행위 조사ㆍ시정명령 (제2조의2·제2조의4·제7조·제8조)",
+      children: [
+        {
+          id: "unfair-competition-agency-local",
+          name: "지방자치단체장",
+          fullName: "시ㆍ도지사, 시장ㆍ군수ㆍ구청장",
+          type: "기관",
+          color: "rose",
+          relation: "조사ㆍ시정권고 (제7조·제8조)",
+          children: [],
+        },
+        {
+          id: "unfair-competition-agency-cert",
+          name: "원본증명기관",
+          fullName: "영업비밀 원본증명기관 (제9조의3)",
+          type: "기관",
+          color: "rose",
+          relation: "전자지문 증명 (제9조의2)",
+          children: [],
+        },
+        {
+          id: "unfair-competition-agency-org",
+          name: "전문단체",
+          fullName: "산업재산권 보호ㆍ부정경쟁방지 전문단체 (제17조)",
+          type: "기관",
+          color: "rose",
+          relation: "위탁ㆍ지원 업무 (제17조)",
+          children: [],
         },
       ],
     },

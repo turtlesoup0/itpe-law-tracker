@@ -31,6 +31,10 @@ const quantumArticles: Article[] = require("@/lib/data/articles/quantum.json") a
 const aidcArticles: Article[] = require("@/lib/data/articles/aidc.json") as Article[];
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const copyrightArticles: Article[] = require("@/lib/data/articles/copyright.json") as Article[];
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const patentArticles: Article[] = require("@/lib/data/articles/patent.json") as Article[];
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const unfairCompetitionArticles: Article[] = require("@/lib/data/articles/unfair-competition.json") as Article[];
 
 // ---------------------------------------------------------------------------
 // 개정 이력 — scripts/sync-law-data.py 가 법제처 원문(제·개정이유)으로 채운다
@@ -57,6 +61,8 @@ const articlesMap: Record<string, Article[]> = {
   quantum: quantumArticles,
   aidc: aidcArticles,
   copyright: copyrightArticles,
+  patent: patentArticles,
+  "unfair-competition": unfairCompetitionArticles,
 };
 
 export function getMockArticles(lawId: string): Article[] {
@@ -98,6 +104,10 @@ const quantumThreeTier: ThreeTierRow[] = require("@/lib/data/three-tier/quantum.
 const aidcThreeTier: ThreeTierRow[] = require("@/lib/data/three-tier/aidc.json") as ThreeTierRow[];
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const copyrightThreeTier: ThreeTierRow[] = require("@/lib/data/three-tier/copyright.json") as ThreeTierRow[];
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const patentThreeTier: ThreeTierRow[] = require("@/lib/data/three-tier/patent.json") as ThreeTierRow[];
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const unfairCompetitionThreeTier: ThreeTierRow[] = require("@/lib/data/three-tier/unfair-competition.json") as ThreeTierRow[];
 
 const threeTierMap: Record<string, ThreeTierRow[]> = {
   "info-comm": infoCommThreeTier,
@@ -114,6 +124,8 @@ const threeTierMap: Record<string, ThreeTierRow[]> = {
   quantum: quantumThreeTier,
   aidc: aidcThreeTier,
   copyright: copyrightThreeTier,
+  patent: patentThreeTier,
+  "unfair-competition": unfairCompetitionThreeTier,
 };
 
 export function getMockThreeTier(lawId: string): ThreeTierRow[] {
@@ -159,6 +171,10 @@ const quantumCompare: Record<string, CompareEntry> = require("@/lib/data/compare
 const aidcCompare: Record<string, CompareEntry> = require("@/lib/data/compare/aidc.json") as Record<string, CompareEntry>;
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const copyrightCompare: Record<string, CompareEntry> = require("@/lib/data/compare/copyright.json") as Record<string, CompareEntry>;
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const patentCompare: Record<string, CompareEntry> = require("@/lib/data/compare/patent.json") as Record<string, CompareEntry>;
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const unfairCompetitionCompare: Record<string, CompareEntry> = require("@/lib/data/compare/unfair-competition.json") as Record<string, CompareEntry>;
 
 const compareMap: Record<string, Record<string, CompareEntry>> = {
   "info-comm": infoCommCompare,
@@ -175,6 +191,8 @@ const compareMap: Record<string, Record<string, CompareEntry>> = {
   quantum: quantumCompare,
   aidc: aidcCompare,
   copyright: copyrightCompare,
+  patent: patentCompare,
+  "unfair-competition": unfairCompetitionCompare,
 };
 
 export function getMockCompareData(lawId: string, amdId?: string): CompareEntry | null {

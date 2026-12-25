@@ -20,6 +20,8 @@ const relevanceMap: Record<string, string[]> = {
   "intelligent-info": ["지능정보사회", "데이터센터", "정보격차 해소"],
   "quantum": ["양자컴퓨팅", "양자통신", "양자팹"],
   "copyright": ["SW 저작권", "오픈소스", "역분석"],
+  "patent": ["SW 특허", "출원·심사", "침해 소송"],
+  "unfair-competition": ["영업비밀", "데이터 부정사용", "기술 유출"],
   "aidc": ["AIDC 인허가", "전력·용수 확보", "AIDC 특구"],
 };
 

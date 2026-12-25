@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { unstable_cache } from "next/cache";
 import { IT_LAWS } from "@/lib/laws-data";
 import { getPendingEnforcementDate } from "@/lib/utils/law-constants";
 import { getMockAmendments, getMockArticles } from "@/lib/mcp/mock-data";
+import { checkAllLaws, fetchLawVersions } from "@/lib/mcp/amendment-check";
 import { LawCard } from "@/components/law-card";
 import { Card } from "@/components/ui/card";
 import { Tag } from "@/components/ui/tag";
@@ -14,6 +16,12 @@ import { CATEGORY_ORDER, categorySectionClass } from "@/lib/colors";
  * 한 시간마다 재생성해 D-day 가 따라가게 한다.
  */
 export const revalidate = 3600;
+
+/**
+ * 법제처 조회는 6시간에 한 번만 한다. 비교 결과가 아니라 버전 목록을 캐시하므로
+ * 데이터를 갱신해 배포하면 알림이 바로 사라지고, 실패(예외)는 캐시되지 않아 다음 재생성 때 다시 조회한다.
+ */
+const cachedLawVersions = unstable_cache(fetchLawVersions, ["law-versions"], { revalidate: 21600 });
 
 const categoryDescriptions: Record<string, string> = {
   "정보보호": "개인정보 보호, 정보통신망 보안, 신용정보 관리",
@@ -50,7 +58,13 @@ function Tile({
   );
 }
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const checks = await checkAllLaws(cachedLawVersions);
+  const newAmendments = checks.flatMap((c) =>
+    c.status === "ok" ? c.amendments.map((amendment) => ({ law: c.law, amendment })) : [],
+  );
+  const failedChecks = checks.filter((c) => c.status === "error");
+
   const today = new Date();
   const ninetyDaysLater = new Date(today);
   ninetyDaysLater.setDate(ninetyDaysLater.getDate() + 90);
@@ -113,6 +127,46 @@ export default function DashboardPage() {
           hint={pendingLaws.length > 0 ? pendingLaws.map((l) => l.shortName).join(", ") : "없음"}
         />
       </div>
+
+      {newAmendments.length > 0 ? (
+        <section>
+          <h2 className="mb-2.5 text-sm font-semibold tracking-tight">
+            아직 반영되지 않은 새 개정
+            <span className="ml-2 text-xs font-normal text-faint">
+              이 법령의 조문은 법제처 원문을 확인하세요
+            </span>
+          </h2>
+          <Card className="gap-0 py-0">
+            <ul className="divide-y">
+              {newAmendments.map(({ law, amendment }) => (
+                <li key={`${law.id}-${amendment.mst}`}>
+                  <a
+                    href={`https://www.law.go.kr/lsInfoP.do?lsiSeq=${amendment.mst}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex flex-wrap items-center gap-1.5 px-4 py-3 transition-colors hover:bg-muted"
+                  >
+                    <span className="text-[13.5px] font-medium text-warning">{law.shortName}</span>
+                    <Tag>{amendment.type}</Tag>
+                    <span className="text-[11.5px] text-faint">
+                      {amendment.promulgated} 공포 · {amendment.enforced.join(", ")} 시행
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </section>
+      ) : (
+        failedChecks.length === 0 && (
+          <p className="text-xs text-faint">법제처와 비교한 결과 반영되지 않은 새 개정이 없습니다.</p>
+        )
+      )}
+      {failedChecks.length > 0 && (
+        <p className="text-xs text-warning">
+          새 개정 여부를 확인하지 못한 법령: {failedChecks.map((c) => c.law.shortName).join(", ")}
+        </p>
+      )}
 
       {upcomingAmendments.length > 0 && (
         <section>

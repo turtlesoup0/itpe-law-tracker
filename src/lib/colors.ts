@@ -26,6 +26,7 @@ const CATEGORY_TOKEN: Record<string, string> = {
   "전자정부": "cat-egov",
   "계약": "cat-contract",
   "데이터": "cat-data",
+  "지식재산": "cat-other",
 };
 
 function token(category: string): string {
@@ -74,6 +75,7 @@ export const CATEGORY_ORDER: LawCategory[] = [
   "전자정부",
   "데이터",
   "계약",
+  "지식재산",
 ];
 
 // ---------------------------------------------------------------------------

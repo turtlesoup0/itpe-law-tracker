@@ -112,6 +112,11 @@ export async function GET(request: Request) {
     process.env.NODE_ENV === "development" ||
     process.env.ALLOW_FILE_WRITE === "true";
 
+  // 결과를 저장할 수 없으면 같은 항목을 매일 유료로 다시 요약하게 되므로 부르지 않는다
+  if (!isWritable) {
+    return NextResponse.json({ status: "skipped", message: "Read-only environment — summaries cannot be saved" });
+  }
+
   const results: {
     lawId: string;
     amdId: string;

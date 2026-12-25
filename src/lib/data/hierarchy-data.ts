@@ -324,6 +324,34 @@ const baseLawHierarchy: Record<string, HierarchyNode[]> = {
       ],
     },
   ],
+  copyright: [
+    {
+      id: "copyright-law",
+      name: "저작권법",
+      fullName: "저작권법",
+      type: "법률",
+      color: "blue",
+      children: [
+        {
+          id: "copyright-decree",
+          name: "저작권법 시행령",
+          fullName: "저작권법 시행령",
+          type: "시행령",
+          color: "emerald",
+          children: [
+            {
+              id: "copyright-rule",
+              name: "저작권법 시행규칙",
+              fullName: "저작권법 시행규칙",
+              type: "시행규칙",
+              color: "amber",
+              children: [],
+            },
+          ],
+        },
+      ],
+    },
+  ],
 };
 
 // ---------------------------------------------------------------------------
@@ -394,6 +422,11 @@ const relatedLawsMap: Record<string, { lawId: string; relation: string }[]> = {
   aidc: [
     { lawId: "ai-basic", relation: "AI·AI데이터센터 정의 및 국가인공지능전략위원회 (제2조, 제18조⑥)" },
     { lawId: "intelligent-info", relation: "데이터센터 전환 대상 (제19조①3호)" },
+  ],
+  copyright: [
+    { lawId: "sw-promotion", relation: "컴퓨터프로그램저작물 보호 (제2조제16호, 제101조의2~제101조의7)" },
+    { lawId: "data-industry", relation: "데이터베이스제작자 보호 (제91조~제98조)" },
+    { lawId: "info-comm", relation: "정보통신망 정의 및 온라인서비스제공자 (제2조제30호, 제102조)" },
   ],
 };
 
@@ -1046,6 +1079,48 @@ const agencyHierarchyData: Record<string, HierarchyNode[]> = {
       color: "rose",
       relation: "인허가등 검토 결과 통지 의무 — 150일/90일/40일 (제18조⑦)",
       children: [],
+    },
+  ],
+
+  // ── 저작권법: 조문 분석 기반 ──
+  copyright: [
+    {
+      id: "copyright-agency-mcst",
+      name: "문체부장관",
+      fullName: "문화체육관광부장관",
+      type: "기관",
+      color: "rose",
+      relation: "보호 종합대책, 법정허락 승인, 신탁관리업 허가, 불법복제물 삭제명령ㆍ긴급차단 (제2조의2·제50조·제105조·제133조의2·제133조의4)",
+      children: [
+        {
+          id: "copyright-agency-kcc",
+          name: "한국저작권위원회",
+          fullName: "한국저작권위원회 (제112조)",
+          type: "기관",
+          color: "rose",
+          relation: "저작권 등록, 분쟁 알선ㆍ조정, 사용료 심의, 감정 (제55조·제113조·제119조)",
+          children: [],
+        },
+        {
+          id: "copyright-agency-kcopa",
+          name: "한국저작권보호원",
+          fullName: "한국저작권보호원 (제122조의2)",
+          type: "기관",
+          color: "rose",
+          relation: "침해실태조사, 단속 지원, 온라인서비스제공자 시정권고 (제122조의5·제133조의3)",
+          children: [
+            {
+              id: "copyright-agency-deliberation",
+              name: "저작권보호심의위원회",
+              fullName: "저작권보호심의위원회 (제122조의6)",
+              type: "기관",
+              color: "rose",
+              relation: "정보제공 명령ㆍ삭제명령ㆍ시정권고 심의 (제103조의3·제133조의2·제133조의3)",
+              children: [],
+            },
+          ],
+        },
+      ],
     },
   ],
 };

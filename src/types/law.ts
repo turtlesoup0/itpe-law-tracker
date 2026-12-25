@@ -1,4 +1,4 @@
-export type LawCategory = "정보보호" | "산업진흥" | "전자정부" | "계약" | "데이터";
+export type LawCategory = "정보보호" | "산업진흥" | "전자정부" | "계약" | "데이터" | "지식재산";
 
 export interface Law {
   id: string;
@@ -11,6 +11,8 @@ export interface Law {
   color: string;
   enforcementDate?: string;
   lastAmendedDate?: string;
+  /** 정보관리기술사 2027~2030년 출제기준 "법규 및 정책" 에 이름이 적힌 법령 */
+  examScope2027?: boolean;
 }
 
 export interface Article {

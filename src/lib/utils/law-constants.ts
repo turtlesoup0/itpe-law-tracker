@@ -4,7 +4,7 @@ export const IT_LAWS: Law[] = [
   {
     id: "info-comm",
     lawId: "000030",
-    mst: "277377",
+    mst: "290001",
     name: "정보통신망 이용촉진 및 정보보호 등에 관한 법률",
     shortName: "정보통신망법",
     category: "정보보호",
@@ -14,12 +14,13 @@ export const IT_LAWS: Law[] = [
   {
     id: "privacy",
     lawId: "011357",
-    mst: "270351",
+    mst: "283839",
     name: "개인정보 보호법",
     shortName: "개인정보보호법",
     category: "정보보호",
     description: "개인정보의 수집·이용·제공 및 보호에 관한 기본 사항을 규정",
     color: "blue",
+    examScope2027: true,
   },
   {
     id: "sw-promotion",
@@ -30,6 +31,7 @@ export const IT_LAWS: Law[] = [
     category: "산업진흥",
     description: "소프트웨어산업의 기반 조성과 경쟁력 강화에 관한 사항",
     color: "emerald",
+    examScope2027: true,
   },
   {
     id: "ai-basic",
@@ -40,6 +42,7 @@ export const IT_LAWS: Law[] = [
     category: "산업진흥",
     description: "인공지능 기술의 개발·활용 촉진 및 신뢰 기반 조성",
     color: "emerald",
+    examScope2027: true,
   },
   {
     id: "cloud",
@@ -50,21 +53,23 @@ export const IT_LAWS: Law[] = [
     category: "산업진흥",
     description: "클라우드컴퓨팅의 발전과 이용자 보호에 관한 기본 사항",
     color: "emerald",
+    examScope2027: true,
   },
   {
     id: "e-gov",
     lawId: "009199",
-    mst: "268103",
+    mst: "286423",
     name: "전자정부법",
     shortName: "전자정부법",
     category: "전자정부",
     description: "행정업무의 전자적 처리를 위한 기본 원칙과 절차",
     color: "amber",
+    examScope2027: true,
   },
   {
     id: "nat-contract",
     lawId: "000695",
-    mst: "277151",
+    mst: "283877",
     name: "국가를 당사자로 하는 계약에 관한 법률",
     shortName: "국가계약법",
     category: "계약",
@@ -74,7 +79,7 @@ export const IT_LAWS: Law[] = [
   {
     id: "credit-info",
     lawId: "001540",
-    mst: "260423",
+    mst: "283841",
     name: "신용정보의 이용 및 보호에 관한 법률",
     shortName: "신용정보법",
     category: "정보보호",
@@ -84,7 +89,7 @@ export const IT_LAWS: Law[] = [
   {
     id: "public-data",
     lawId: "011895",
-    mst: "251023",
+    mst: "283737",
     name: "공공데이터의 제공 및 이용 활성화에 관한 법률",
     shortName: "공공데이터법",
     category: "데이터",
@@ -94,12 +99,13 @@ export const IT_LAWS: Law[] = [
   {
     id: "data-industry",
     lawId: "014168",
-    mst: "277325",
+    mst: "283739",
     name: "데이터 산업진흥 및 이용촉진에 관한 기본법",
     shortName: "데이터산업법",
     category: "데이터",
     description: "데이터의 생산·거래·활용 촉진 및 데이터산업 발전에 관한 기본 사항",
     color: "cyan",
+    examScope2027: true,
   },
   {
     id: "intelligent-info",
@@ -114,7 +120,7 @@ export const IT_LAWS: Law[] = [
   {
     id: "quantum",
     lawId: "014525",
-    mst: "258511",
+    mst: "286075",
     name: "양자과학기술 및 양자산업 육성에 관한 법률",
     shortName: "양자법",
     category: "산업진흥",
@@ -132,6 +138,17 @@ export const IT_LAWS: Law[] = [
       "AI 데이터센터의 인허가 일괄처리·개별법 특례·특구 지정을 통한 신속 구축 지원",
     color: "emerald",
     enforcementDate: "2027-03-10",
+  },
+  {
+    id: "copyright",
+    lawId: "000798",
+    mst: "285693",
+    name: "저작권법",
+    shortName: "저작권법",
+    category: "지식재산",
+    description: "저작자의 권리 보호와 컴퓨터프로그램저작물의 특례, 온라인서비스제공자의 책임 제한",
+    color: "slate",
+    examScope2027: true, // 출제기준의 "지적재산권"
   },
 ];
 
@@ -170,4 +187,5 @@ export const CATEGORIES: { label: string; value: LawCategory; color: string }[] 
   { label: "전자정부", value: "전자정부", color: "amber" },
   { label: "계약", value: "계약", color: "purple" },
   { label: "데이터", value: "데이터", color: "cyan" },
+  { label: "지식재산", value: "지식재산", color: "slate" },
 ];

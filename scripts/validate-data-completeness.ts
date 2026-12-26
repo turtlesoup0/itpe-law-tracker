@@ -15,7 +15,7 @@ const DATA_DIR = path.resolve(__dirname, "../src/lib/data");
 // 않아 4개월간 검증에서 누락돼 있었다. 법령 추가 시 여기도 반드시 갱신한다.
 const LAWS = [
   "info-comm", "privacy", "sw-promotion", "ai-basic", "cloud",
-  "e-gov", "nat-contract", "credit-info", "public-data", "data-industry",
+  "e-gov", "nat-contract", "credit-info", "public-data", "ai-data-admin", "data-industry",
   "intelligent-info", "quantum", "aidc", "copyright", "patent", "unfair-competition",
 ];
 

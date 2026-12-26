@@ -97,6 +97,16 @@ export const IT_LAWS: Law[] = [
     color: "cyan",
   },
   {
+    id: "ai-data-admin",
+    lawId: "013792",
+    mst: "283735",
+    name: "인공지능 및 데이터 기반 행정 활성화에 관한 법률",
+    shortName: "인공지능데이터행정법",
+    category: "전자정부",
+    description: "공공기관의 인공지능 도입·활용과 데이터 공동활용, 공통기반·책임관·윤리기준에 관한 사항",
+    color: "amber",
+  },
+  {
     id: "data-industry",
     lawId: "014168",
     mst: "283739",

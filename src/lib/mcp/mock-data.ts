@@ -22,6 +22,8 @@ const creditInfoArticles: Article[] = require("@/lib/data/articles/credit-info.j
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const publicDataArticles: Article[] = require("@/lib/data/articles/public-data.json") as Article[];
 // eslint-disable-next-line @typescript-eslint/no-require-imports
+const aiDataAdminArticles: Article[] = require("@/lib/data/articles/ai-data-admin.json") as Article[];
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const dataIndustryArticles: Article[] = require("@/lib/data/articles/data-industry.json") as Article[];
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const intelligentInfoArticles: Article[] = require("@/lib/data/articles/intelligent-info.json") as Article[];
@@ -56,6 +58,7 @@ const articlesMap: Record<string, Article[]> = {
   "nat-contract": natContractArticles,
   "credit-info": creditInfoArticles,
   "public-data": publicDataArticles,
+  "ai-data-admin": aiDataAdminArticles,
   "data-industry": dataIndustryArticles,
   "intelligent-info": intelligentInfoArticles,
   quantum: quantumArticles,
@@ -95,6 +98,8 @@ const creditInfoThreeTier: ThreeTierRow[] = require("@/lib/data/three-tier/credi
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const publicDataThreeTier: ThreeTierRow[] = require("@/lib/data/three-tier/public-data.json") as ThreeTierRow[];
 // eslint-disable-next-line @typescript-eslint/no-require-imports
+const aiDataAdminThreeTier: ThreeTierRow[] = require("@/lib/data/three-tier/ai-data-admin.json") as ThreeTierRow[];
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const dataIndustryThreeTier: ThreeTierRow[] = require("@/lib/data/three-tier/data-industry.json") as ThreeTierRow[];
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const intelligentInfoThreeTier: ThreeTierRow[] = require("@/lib/data/three-tier/intelligent-info.json") as ThreeTierRow[];
@@ -119,6 +124,7 @@ const threeTierMap: Record<string, ThreeTierRow[]> = {
   "nat-contract": natContractThreeTier,
   "credit-info": creditInfoThreeTier,
   "public-data": publicDataThreeTier,
+  "ai-data-admin": aiDataAdminThreeTier,
   "data-industry": dataIndustryThreeTier,
   "intelligent-info": intelligentInfoThreeTier,
   quantum: quantumThreeTier,
@@ -162,6 +168,8 @@ const creditInfoCompare: Record<string, CompareEntry> = require("@/lib/data/comp
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const publicDataCompare: Record<string, CompareEntry> = require("@/lib/data/compare/public-data.json") as Record<string, CompareEntry>;
 // eslint-disable-next-line @typescript-eslint/no-require-imports
+const aiDataAdminCompare: Record<string, CompareEntry> = require("@/lib/data/compare/ai-data-admin.json") as Record<string, CompareEntry>;
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const dataIndustryCompare: Record<string, CompareEntry> = require("@/lib/data/compare/data-industry.json") as Record<string, CompareEntry>;
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const intelligentInfoCompare: Record<string, CompareEntry> = require("@/lib/data/compare/intelligent-info.json") as Record<string, CompareEntry>;
@@ -186,6 +194,7 @@ const compareMap: Record<string, Record<string, CompareEntry>> = {
   "nat-contract": natContractCompare,
   "credit-info": creditInfoCompare,
   "public-data": publicDataCompare,
+  "ai-data-admin": aiDataAdminCompare,
   "data-industry": dataIndustryCompare,
   "intelligent-info": intelligentInfoCompare,
   quantum: quantumCompare,

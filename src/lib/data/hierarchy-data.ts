@@ -219,6 +219,9 @@ const baseLawHierarchy: Record<string, HierarchyNode[]> = {
       ],
     },
   ],
+  "ai-data-admin": [
+    { id: "ai-data-admin-law", name: "인공지능데이터행정법", fullName: "인공지능 및 데이터 기반 행정 활성화에 관한 법률", type: "법률", color: "blue", children: [{ id: "ai-data-admin-decree", name: "인공지능데이터행정법 시행령", fullName: "인공지능 및 데이터 기반 행정 활성화에 관한 법률 시행령", type: "시행령", color: "emerald", children: [{ id: "ai-data-admin-rule", name: "인공지능데이터행정법 시행규칙", fullName: "인공지능 및 데이터 기반 행정 활성화에 관한 법률 시행규칙", type: "시행규칙", color: "amber", children: [] }] }] },
+  ],
   "data-industry": [
     {
       id: "data-industry-law",
@@ -426,6 +429,7 @@ const relatedLawsMap: Record<string, { lawId: string; relation: string }[]> = {
     { lawId: "privacy", relation: "AI 개인정보 규제" },
     { lawId: "info-comm", relation: "AI 서비스 정보보호" },
     { lawId: "data-industry", relation: "AI 학습 데이터" },
+    { lawId: "ai-data-admin", relation: "공공부문 AI 도입·활용" },
   ],
   cloud: [
     { lawId: "e-gov", relation: "공공기관 클라우드 도입" },
@@ -450,9 +454,17 @@ const relatedLawsMap: Record<string, { lawId: string; relation: string }[]> = {
   "public-data": [
     { lawId: "e-gov", relation: "전자정부 데이터 개방" },
     { lawId: "data-industry", relation: "공공데이터 산업 활용" },
+    { lawId: "ai-data-admin", relation: "공공 AI·데이터 행정 심의·분쟁조정" },
+  ],
+  "ai-data-admin": [
+    { lawId: "public-data", relation: "전략위원회 심의·분쟁조정 (제5조, 제13조)" },
+    { lawId: "ai-basic", relation: "인공지능·학습용데이터 정의, 윤리원칙 (제2조, 제31조)" },
+    { lawId: "privacy", relation: "개인정보 포함 데이터 (제4조②)" },
+    { lawId: "data-industry", relation: "데이터산업 기본계획에 반영" },
   ],
   "data-industry": [
     { lawId: "public-data", relation: "공공데이터 활용" },
+    { lawId: "ai-data-admin", relation: "기본계획 반영·분쟁조정 (제4조③, 제34조①)" },
     { lawId: "privacy", relation: "데이터 결합 시 보호" },
     { lawId: "credit-info", relation: "금융데이터 활용" },
     { lawId: "unfair-competition", relation: "데이터 부정사용" },
@@ -916,6 +928,12 @@ const agencyHierarchyData: Record<string, HierarchyNode[]> = {
     },
   ],
   // 데이터산업법: 과기정통부장관 24건, 행안부장관 6건, 분쟁조정위 3건
+  "ai-data-admin": [
+    { id: "ai-data-admin-agency-mois", name: "행정안전부장관", fullName: "행정안전부장관", type: "기관", color: "rose", relation: "기본계획, 데이터통합관리 플랫폼, 표준, 서비스 목록 공표, 윤리기준 (제6조·제17조·제18조·제30조·제31조)", children: [{ id: "ai-data-admin-agency-center", name: "통합분석센터", fullName: "정부통합인공지능데이터분석센터", type: "기관", color: "rose", relation: "설치·운영 (제20조②)", children: [] }, { id: "ai-data-admin-agency-expert", name: "전문기관", fullName: "인공지능 및 데이터 기반 행정 전문기관", type: "기관", color: "rose", relation: "지정·지정취소 (제21조)", children: [] }, { id: "ai-data-admin-agency-assoc", name: "협회", fullName: "공공 인공지능ㆍ데이터협회", type: "기관", color: "rose", relation: "설립 인가 (제26조)", children: [] }] },
+    { id: "ai-data-admin-agency-msit", name: "과기정통부장관", fullName: "과학기술정보통신부장관", type: "기관", color: "rose", relation: "전문기관 지정 협의, 전문인력 양성, 공통기반 구축 (제21조·제24조·제27조)", children: [] },
+    { id: "ai-data-admin-agency-committee", name: "공공데이터전략위원회", fullName: "공공데이터전략위원회", type: "기관", color: "rose", relation: "활성화 정책 심의·조정 (제5조)", children: [] },
+    { id: "ai-data-admin-agency-dispute", name: "공공데이터분쟁조정위원회", fullName: "공공데이터분쟁조정위원회", type: "기관", color: "rose", relation: "데이터 제공 거부 조정 (제13조)", children: [] },
+  ],
   "data-industry": [
     {
       id: "agency-msit-di",

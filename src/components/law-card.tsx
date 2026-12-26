@@ -16,6 +16,7 @@ const relevanceMap: Record<string, string[]> = {
   "nat-contract": ["공공 입찰", "계약 절차", "하도급 관리"],
   "credit-info": ["마이데이터", "신용평가", "금융 API"],
   "public-data": ["공공API 활용", "데이터 품질", "민간 개방"],
+  "ai-data-admin": ["범정부 AI 공통기반", "데이터 공동활용", "AI 영향평가(27.2.28.)"],
   "data-industry": ["데이터 거래", "데이터 결합", "데이터 자산"],
   "intelligent-info": ["지능정보사회", "데이터센터", "정보격차 해소"],
   "quantum": ["양자컴퓨팅", "양자통신", "양자팹"],

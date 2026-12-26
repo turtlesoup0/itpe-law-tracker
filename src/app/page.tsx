@@ -26,7 +26,7 @@ const cachedLawVersions = unstable_cache(fetchLawVersions, ["law-versions"], { r
 const categoryDescriptions: Record<string, string> = {
   "정보보호": "개인정보 보호, 정보통신망 보안, 신용정보 관리",
   "산업진흥": "소프트웨어·인공지능·클라우드·양자 등 IT 산업 육성",
-  "전자정부": "행정업무의 전자적 처리 및 공공 시스템 운영",
+  "전자정부": "행정업무의 전자적 처리, 공공부문 인공지능·데이터 활용",
   "데이터": "공공데이터 개방, 데이터 거래·활용 촉진",
   "계약": "국가 조달·계약의 기본 원칙과 입찰 절차",
   "지식재산": "저작권·특허·영업비밀 보호",

@@ -32,6 +32,8 @@ SERVICE_URL = "https://www.law.go.kr/DRF/lawService.do"
 # 개정이력에 담는 범위: 2023년 이후 공포분 + 제정 + 데이터 3법(2020-02-04)
 HISTORY_FROM = "20230101"
 HISTORY_ALWAYS = {"20200204"}
+# 이름이 바뀐 법령의 옛 이름 (법제처 검색은 이름으로만 되므로, 없으면 옛 연혁이 빠진다)
+FORMER_NAMES = {"ai-data-admin": ["데이터기반행정 활성화에 관한 법률"]}
 
 CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔㉕㉖㉗㉘㉙㉚"
 
@@ -192,6 +194,18 @@ def plain(article: dict) -> str:
 # ---------------------------------------------------------------------------
 # 버전 선택
 # ---------------------------------------------------------------------------
+
+def all_versions(law: dict) -> list[dict]:
+    """옛 이름으로 공포된 버전까지 모두."""
+    versions = detector.fetch_versions(law)
+    seen = {(v["법령일련번호"], v["시행일자"]) for v in versions}
+    for name in FORMER_NAMES.get(law["id"], []):
+        for v in detector.fetch_versions(dict(law, fullName=name)):
+            if (v["법령일련번호"], v["시행일자"]) not in seen:
+                seen.add((v["법령일련번호"], v["시행일자"]))
+                versions.append(v)
+    return versions
+
 
 def current_version(versions: list[dict]) -> dict:
     """현행. 아직 시행 전인 법률이면 가장 먼저 시행될 버전."""
@@ -383,7 +397,7 @@ def write(path: Path, value) -> None:
 
 
 def sync(law: dict) -> None:
-    versions = detector.fetch_versions(law)
+    versions = all_versions(law)
     now = current_version(versions)
     raws = raw_articles(fetch_law(now))
     articles = [convert_article(r) for r in raws]

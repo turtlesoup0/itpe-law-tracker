@@ -1,11 +1,7 @@
-# 법령 개정 자동 업데이트 프롬프트
+# 법령 개정 반영 절차
 
-> **2026-12-26 변경:** 조문·신구대조·3단비교·개정이력은 직접 작성하지 말고 원문 수집 도구로 만든다.
-> `/usr/bin/python3 scripts/sync-law-data.py sync <lawId>` → 바뀐 조문의 해설만 작성 → `/usr/bin/python3 scripts/sync-law-data.py verify` 통과 후 커밋.
-> 개정이력은 `mock-data.ts` 인라인 배열이 아니라 `src/lib/data/amendments.json` 에 있다. 아래 내용과 다르면 이 안내가 우선한다.
-
-이 프롬프트는 amendment-detector.py가 새 개정을 감지했을 때,
-check-amendments.sh가 Claude Code CLI에 전달하는 작업 지시서입니다.
+`check-amendments.sh` 는 새 개정을 기록만 하고 데이터를 고치지 않는다.
+개정이 감지되면 사람이 확인한 뒤, 아래 지시를 Claude Code 에 전달해 반영한다.
 
 ---
 
@@ -13,38 +9,23 @@ check-amendments.sh가 Claude Code CLI에 전달하는 작업 지시서입니다
 
 ## 작업 지시
 
-각 법령에 대해 아래 순서로 데이터를 업데이트하세요.
-data-completeness-validator 스킬의 체크리스트를 반드시 준수하세요.
+조문·신구대조·3단비교·개정이력은 직접 작성하지 말고 원문 수집 도구로 만드세요.
+완료 기준은 data-completeness-validator 스킬의 체크리스트를 따릅니다.
 
-### 1단계: 신구대조 업데이트
-- MCP `compare_old_new(mst)` 호출
-- `src/lib/data/compare/{lawId}.json`에 새 개정분 추가
-- 기존 데이터는 유지하고 새 entry만 append
-
-### 2단계: 조문 업데이트
-- MCP `get_batch_articles(mst)` 호출하여 전체 조문 재수집
-- 기존 commentary는 보존 (변경된 조문만 commentary 재생성)
-- hang/ho 분리 확인, "다음 각 목" 포함 시 mok[] 교차검증 (LR-004)
-- hang.number는 숫자 문자열 형식 ("1", "2")
-
-### 3단계: 3단비교 갱신
-- MCP `get_three_tier(mst)` + "대통령령으로 정한다" 패턴 스캔
-- `src/lib/data/three-tier/{lawId}.json` 갱신
-
-### 4단계: 개정이력 추가
-- `src/lib/mcp/mock-data.ts`의 amendments 배열에 새 개정 항목 추가
-
-### 5단계: 검증
-- 전체 빌드 (`npx next build`) 통과 확인
-- "다음 각 목" 패턴 스캔으로 mok 누락 0건 확인
-
-### 6단계: 커밋 및 배포
-- 커밋 메시지: `fix: {법령명} {개정유형} 반영 ({개정일})`
-- `git push origin main`
-- `npx vercel --prod`
+1. **원문 수집**: `/usr/bin/python3 scripts/sync-law-data.py sync <lawId>`
+   - 조문, 신구대조, 3단비교, `src/lib/data/amendments.json` 이 함께 갱신됩니다.
+   - 조문이 그대로면 기존 해설을 유지하고, 바뀐 조문은 "해설 필요"로 알려 줍니다.
+2. **해설 작성**: "해설 필요"로 나온 조문만 원문을 근거로 작성합니다.
+3. **검증**: 아래가 모두 통과해야 합니다.
+   - `/usr/bin/python3 scripts/sync-law-data.py verify <lawId>`
+   - "다음 각 목" 포함 호·항의 `mok[]` 누락 0건
+   - `npm run build`
+4. **커밋 및 배포**: 사용자가 커밋을 요청하면 배포까지 마칩니다 (LR-005).
+   - 커밋 메시지: `fix: {법령명} {개정유형} 반영 ({개정일})`
+   - `git push origin main`
+   - `npx vercel --prod`
 
 ## 주의사항
-- LR-002: MCP로 검증되지 않은 데이터 생성 금지
+- LR-002: 원문으로 검증되지 않은 데이터 생성 금지
 - LR-003: 6가지 필수 항목 완전 수집 후 커밋
 - LR-004: "다음 각 목" → mok[] 필수
-- 3파일 제한: Sub-task 분할 필요 시 자체 판단
